@@ -35,4 +35,7 @@ return [
         ],
     ],
 
+    'google' => [
+        'credentials_path' => env('GOOGLE_SHEETS_CREDENTIALS_PATH', 'storage/app/google/credentials.json'),
+    ],
 ];
