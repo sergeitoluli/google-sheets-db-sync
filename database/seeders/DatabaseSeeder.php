@@ -22,5 +22,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'admin@example.com',
             'password' => 'Admin1234.@',
         ]);
+
+        $this->call(SheetSourceSeeder::class);
     }
 }
