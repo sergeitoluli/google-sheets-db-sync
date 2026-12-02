@@ -13,7 +13,15 @@ class SheetMapping extends Model
         'tab_name',
         'target_table',
         'unique_by_column',
+        'auto_discover_columns',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'auto_discover_columns' => 'boolean',
+        ];
+    }
 
     public function sheetSource(): BelongsTo
     {
