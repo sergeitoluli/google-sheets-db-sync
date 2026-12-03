@@ -36,11 +36,13 @@ class MappingsRelationManager extends RelationManager
                 Toggle::make('auto_discover_columns')
                     ->default(true),
                 Repeater::make('columnMappings')
+                    ->columnSpanFull()
                     ->relationship()
                     ->schema([
                         TextInput::make('sheet_column')
                             ->required()
-                            ->maxLength(255),
+                            ->maxLength(255)
+                            ->live(onBlur: true),
                         TextInput::make('db_column')
                             ->required()
                             ->maxLength(255),
@@ -57,7 +59,10 @@ class MappingsRelationManager extends RelationManager
                     ])
                     ->columns(3)
                     ->defaultItems(0)
-                    ->collapsible(),
+                    ->collapsible()
+                    ->itemLabel(fn (array $state): ?string => filled($state['sheet_column'] ?? null)
+                        ? (string) $state['sheet_column']
+                        : null),
             ]);
     }
 
