@@ -14,19 +14,24 @@ class SheetSourceSeeder extends Seeder
      */
     public function run(): void
     {
-        $source = SheetSource::query()->create([
-            'name' => 'Sales Spreadsheet',
-            'spreadsheet_id' => '1IpyD99c5mO7gifEnIQe-g7aHS3mV2mGSVEmhXbbWYmE',
-            'is_active' => true,
-            'last_synced_at' => null,
-        ]);
+        $source = SheetSource::query()->updateOrCreate(
+            ['spreadsheet_id' => '1IpyD99c5mO7gifEnIQe-g7aHS3mV2mGSVEmhXbbWYmE'],
+            [
+                'name' => 'Sales Spreadsheet',
+                'is_active' => true,
+            ],
+        );
 
-        $mapping = SheetMapping::query()->create([
-            'sheet_source_id' => $source->id,
-            'tab_name' => 'Sales',
-            'target_table' => 'sales',
-            'unique_by_column' => 'name',
-        ]);
+        $mapping = SheetMapping::query()->updateOrCreate(
+            [
+                'sheet_source_id' => $source->id,
+                'tab_name' => 'Sales',
+                'target_table' => 'sales',
+            ],
+            [
+                'unique_by_column' => 'name',
+            ],
+        );
 
         $columns = [
             ['sheet_column' => 'Date', 'db_column' => 'date', 'column_type' => 'date'],
@@ -36,10 +41,16 @@ class SheetSourceSeeder extends Seeder
         ];
 
         foreach ($columns as $column) {
-            SheetColumnMapping::query()->create([
-                'sheet_mapping_id' => $mapping->id,
-                ...$column,
-            ]);
+            SheetColumnMapping::query()->updateOrCreate(
+                [
+                    'sheet_mapping_id' => $mapping->id,
+                    'sheet_column' => $column['sheet_column'],
+                ],
+                [
+                    'db_column' => $column['db_column'],
+                    'column_type' => $column['column_type'],
+                ],
+            );
         }
     }
 }
